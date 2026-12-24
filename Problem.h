@@ -1,0 +1,16 @@
+//
+// Created by Dustin on 12/24/26.
+//
+
+#ifndef ADVENTOFCODE2026_PROBLEM_H
+#define ADVENTOFCODE2026_PROBLEM_H
+#include <filesystem>
+
+class Problem {
+public:
+    virtual ~Problem() = default;
+
+    virtual int Solve(std::filesystem::path input_file_path) = 0;
+};
+
+#endif //ADVENTOFCODE2026_PROBLEM_H
