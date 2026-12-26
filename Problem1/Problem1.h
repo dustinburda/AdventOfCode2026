@@ -7,10 +7,10 @@
 
 #include "../Problem.h"
 
-class Problem1 : Problem {
+class Problem1 : public Problem {
 public:
     ~Problem1() override = default;
-    int Solve(std::filesystem::path input_file_path) override;
+    Solution Solve(std::filesystem::path input_file_path) override;
 };
 
 

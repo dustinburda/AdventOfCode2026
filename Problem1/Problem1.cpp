@@ -10,12 +10,8 @@
 #include <unordered_map>
 #include <vector>
 
-int Problem1::Solve(std::filesystem::path input_file_path) {
-    std::ifstream input_file { input_file_path };
-    if (!input_file.is_open()) {
-        std::cout << "Failed to open file: " + input_file_path.string() << std::endl;
-        std::cout << "Current path: " + std::filesystem::current_path().string() << std::endl;
-    }
+Solution Problem1::Solve(std::filesystem::path input_file_path) {
+    auto input_file = OpenInputFile(input_file_path);
 
     std::unordered_map<int, int> num_freq;
 
@@ -36,10 +32,15 @@ int Problem1::Solve(std::filesystem::path input_file_path) {
 
     std::sort(freq_num.begin(), freq_num.end());
 
-    auto product = 1;
+    auto max_product = 1;
     for (auto it = freq_num.rbegin(); it != std::next(freq_num.rbegin(), 3); it++) {
-        product *= it->second;
+        max_product *= it->second;
     }
 
-    return product;
+    auto min_product = 1;
+    for (auto it = freq_num.begin(); it != std::next(freq_num.begin(), 3); it++) {
+        min_product *= it->second;
+    }
+
+    return {max_product, min_product};
 }
