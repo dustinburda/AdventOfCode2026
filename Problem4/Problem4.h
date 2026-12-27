@@ -5,9 +5,9 @@
 #ifndef ADVENTOFCODE2026_PROBLEM4_H
 #define ADVENTOFCODE2026_PROBLEM4_H
 
-#include "../Problem.h"
+#include "../IProblem.h"
 
-class Problem4 : public Problem {
+class Problem4 : public IProblem {
 public:
     ~Problem4() override = default;
 

@@ -5,9 +5,9 @@
 #ifndef ADVENTOFCODE2026_PROBLEM1_H
 #define ADVENTOFCODE2026_PROBLEM1_H
 
-#include "../Problem.h"
+#include "../IProblem.h"
 
-class Problem1 : public Problem {
+class Problem1 : public IProblem {
 public:
     ~Problem1() override = default;
     Solution Solve(std::filesystem::path input_file_path) override;

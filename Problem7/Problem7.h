@@ -5,9 +5,9 @@
 #ifndef ADVENTOFCODE2026_PROBLEM7_H
 #define ADVENTOFCODE2026_PROBLEM7_H
 
-#include "../Problem.h"
+#include "../IProblem.h"
 
-class Problem7 : public Problem {
+class Problem7 : public IProblem {
 public:
     ~Problem7() override = default;
 

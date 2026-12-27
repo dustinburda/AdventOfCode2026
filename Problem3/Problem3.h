@@ -4,10 +4,10 @@
 
 #ifndef ADVENTOFCODE2026_PROBLEM3_H
 #define ADVENTOFCODE2026_PROBLEM3_H
-#include "../Problem.h"
+#include "../IProblem.h"
 
 
-class Problem3 : public Problem {
+class Problem3 : public IProblem {
 public:
     ~Problem3() override = default;
 

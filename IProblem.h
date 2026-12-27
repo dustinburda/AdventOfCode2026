@@ -10,9 +10,9 @@
 
 using Solution = std::pair<int, int>;
 
-class Problem {
+class IProblem {
 public:
-    virtual ~Problem() = default;
+    virtual ~IProblem() = default;
 
     virtual Solution Solve(std::filesystem::path input_file_path) = 0;
 
