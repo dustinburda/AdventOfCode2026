@@ -13,24 +13,17 @@
 #include "Problem11/Problem11.h"
 #include "Problem12/Problem12.h"
 
-void PrintSolution(const Solution& solution) {
-    std::cout << (solution.first == -1 ? "Unimplemented" : std::to_string(solution.first))
-              << ", "
-              << (solution.second == -1 ? "Unimplemented" : std::to_string(solution.second))
-              << std::endl;
-}
-
 int main() {
-    PrintSolution(Problem1().Solve(std::filesystem::path{"../Problem1/problem1input.txt"}));
-    PrintSolution(Problem2().Solve(std::filesystem::path{"../Problem2/problem2input.txt"}));
-    PrintSolution(Problem3().Solve(std::filesystem::path{"../Problem3/problem3input.txt"}));
-    PrintSolution(Problem4().Solve(std::filesystem::path{"../Problem4/problem4input.txt"}));
-    PrintSolution(Problem5().Solve(std::filesystem::path{"../Problem5/problem5input.txt"}));
-    PrintSolution(Problem6().Solve(std::filesystem::path{"../Problem6/problem6input.txt"}));
-    PrintSolution(Problem7().Solve(std::filesystem::path{"../Problem7/problem7input.txt"}));
-    PrintSolution(Problem8().Solve(std::filesystem::path{"../Problem8/problem8input.txt"}));
-    PrintSolution(Problem9().Solve(std::filesystem::path{"../Problem9/problem9input.txt"}));
-    PrintSolution(Problem10().Solve(std::filesystem::path{"../Problem10/problem10input.txt"}));
-    PrintSolution(Problem11().Solve(std::filesystem::path{"../Problem11/problem11input.txt"}));
-    PrintSolution(Problem12().Solve(std::filesystem::path{"../Problem12/problem12input.txt"}));
+    Problem1().Solve(std::filesystem::path{"../Problem1/problem1input.txt"}).Print();
+    Problem2().Solve(std::filesystem::path{"../Problem2/problem2input.txt"}).Print();
+    Problem3().Solve(std::filesystem::path{"../Problem3/problem3input.txt"}).Print();
+    Problem4().Solve(std::filesystem::path{"../Problem4/problem4input.txt"}).Print();
+    Problem5().Solve(std::filesystem::path{"../Problem5/problem5input.txt"}).Print();
+    Problem6().Solve(std::filesystem::path{"../Problem6/problem6input.txt"}).Print();
+    Problem7().Solve(std::filesystem::path{"../Problem7/problem7input.txt"}).Print();
+    Problem8().Solve(std::filesystem::path{"../Problem8/problem8input.txt"}).Print();
+    Problem9().Solve(std::filesystem::path{"../Problem9/problem9input.txt"}).Print();
+    Problem10().Solve(std::filesystem::path{"../Problem10/problem10input.txt"}).Print();
+    Problem11().Solve(std::filesystem::path{"../Problem11/problem11input.txt"}).Print();
+    Problem12().Solve(std::filesystem::path{"../Problem12/problem12input.txt"}).Print();
 }

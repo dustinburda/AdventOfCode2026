@@ -5,6 +5,7 @@ set(CMAKE_CXX_STANDARD 20)
 
 add_executable(AdventOfCode2026 main.cpp
         IProblem.cpp
+        Solution.cpp
         Problem1/Problem1.cpp
         Problem2/Problem2.cpp
         Problem3/Problem3.cpp

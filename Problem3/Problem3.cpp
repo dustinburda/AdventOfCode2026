@@ -6,6 +6,7 @@
 
 #include <set>
 #include <string>
+#include <sstream>
 #include <unordered_set>
 #include <vector>
 
@@ -128,6 +129,6 @@ Solution Problem3::Solve(std::filesystem::path input_file_path) {
     Map map;
     map.Parse(input_file);
 
-    return { NumTreeSquares(map), -1 };
+    return { NumTreeSquares(map), std::nullopt };
 
 }

@@ -53,5 +53,5 @@ Solution Problem4::Solve(std::filesystem::path input_file_path) {
         num_instructions += NumInstructionsToRepair(line);
     }
 
-    return { num_instructions, - 1 };
+    return { num_instructions, std::nullopt };
 }

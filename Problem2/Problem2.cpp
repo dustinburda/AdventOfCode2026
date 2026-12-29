@@ -41,5 +41,5 @@ Solution Problem2::Solve(std::filesystem::path input_file_path) {
         curr = next;
     }
 
-    return { distance, -1 };
+    return { distance, std::nullopt };
 }

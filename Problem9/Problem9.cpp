@@ -5,5 +5,5 @@
 #include "Problem9.h"
 
 Solution Problem9::Solve(std::filesystem::path input_file_path) {
-    return {-1, -1};
+    return { std::nullopt, std::nullopt };
 }

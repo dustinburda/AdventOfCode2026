@@ -6,6 +6,7 @@
 
 #include <iostream>
 #include <queue>
+#include <sstream>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
@@ -98,5 +99,5 @@ Solution Problem6::Solve(std::filesystem::path input_file_path) {
     Graph g;
     g.Parse(input_file);
 
-    return {g.GetCenter(), -1};
+    return {g.GetCenter(), std::nullopt};
 }

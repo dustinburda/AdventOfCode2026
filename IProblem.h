@@ -5,10 +5,15 @@
 #ifndef ADVENTOFCODE2026_PROBLEM_H
 #define ADVENTOFCODE2026_PROBLEM_H
 
+#include "Solution.h"
+
 #include <filesystem>
 #include <fstream>
+#include <iostream>
+#include <optional>
+#include <variant>
 
-using Solution = std::pair<int, int>;
+
 
 class IProblem {
 public:
