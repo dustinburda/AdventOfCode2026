@@ -47,11 +47,26 @@ int NumInstructionsToRepair(std::string& barcode) {
 Solution Problem4::Solve(std::filesystem::path input_file_path) {
     auto input_file = OpenInputFile(input_file_path);
 
-    int num_instructions = 0;
-    std::string line;
-    while (std::getline(input_file, line)) {
-        num_instructions += NumInstructionsToRepair(line);
+    int num_instructions1 = 0;
+    { // Part 1
+        std::string line;
+        while (std::getline(input_file, line)) {
+            num_instructions1 += NumInstructionsToRepair(line);
+        }
     }
 
-    return { num_instructions, std::nullopt };
+    input_file.clear();
+    input_file.seekg(0, std::ios::beg);
+
+    int num_instructions2 = 0;
+    {
+        std::string content;
+        std::string line;
+        while (std::getline(input_file, line))
+            content += line;
+
+        num_instructions2 = NumInstructionsToRepair(content);
+    }
+
+    return { num_instructions1, num_instructions2 };
 }
