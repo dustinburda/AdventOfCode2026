@@ -3,9 +3,9 @@ project(AdventOfCode2026)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(AdventOfCode2026 main.cpp
-        IProblem.cpp
-        Solution.cpp
+add_executable(AdventOfCode2026 src/main.cpp
+        src/IProblem.cpp
+        src/Solution.cpp
         Problems/Problem1/Problem1.cpp
         Problems/Problem2/Problem2.cpp
         Problems/Problem3/Problem3.cpp

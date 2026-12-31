@@ -4,7 +4,7 @@
 
 #ifndef ADVENTOFCODE2026_PROBLEM3_H
 #define ADVENTOFCODE2026_PROBLEM3_H
-#include "../../IProblem.h"
+#include "../../include/IProblem.h"
 
 
 class Problem3 : public IProblem {

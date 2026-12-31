@@ -5,7 +5,7 @@
 #ifndef ADVENTOFCODE2026_PROBLEM9_H
 #define ADVENTOFCODE2026_PROBLEM9_H
 
-#include "../../IProblem.h"
+#include "../../include/IProblem.h"
 
 class Problem9 : public IProblem {
 public:

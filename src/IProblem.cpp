@@ -2,7 +2,7 @@
 // Created by Dustin on 12/25/26.
 //
 
-#include "IProblem.h"
+#include "../include/IProblem.h"
 
 #include <iostream>
 

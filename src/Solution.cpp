@@ -2,7 +2,7 @@
 // Created by Dustin on 12/29/26.
 //
 
-#include "Solution.h"
+#include "../include/Solution.h"
 
 #include <iostream>
 

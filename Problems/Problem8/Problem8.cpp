@@ -38,6 +38,7 @@ std::string GetPassword(std::string seed, std::uint64_t start, std::uint64_t len
         auto tail = password.substr(index, append_length);
         std::reverse(tail.begin(), tail.end());
         password += tail;
+
         index += 1;
         append_length += 1;
     }
