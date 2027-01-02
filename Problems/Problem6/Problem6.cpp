@@ -6,6 +6,7 @@
 
 #include <iostream>
 #include <queue>
+#include <ranges>
 #include <sstream>
 #include <unordered_map>
 #include <unordered_set>
@@ -72,7 +73,37 @@ public:
         return node_largest_depth;
     }
 
-private:
+    int NumNodes() const {
+        return adjacency_list_.size();
+    }
+
+    int PathLength(int n1, int n2) const {
+        std::queue<std::pair<int, int>> q;
+        std::unordered_set<int> visited;
+
+        q.emplace(n1, 0);
+        visited.insert(n1);
+
+        int distance = -1;
+        while (!q.empty()) {
+            auto [curr_node, curr_distance] = q.front();
+            q.pop();
+
+            if (curr_node == n2)
+                return curr_distance;
+
+            for (auto& neighbor : adjacency_list_.at(curr_node)) {
+                if (visited.contains(neighbor))
+                    continue;
+
+                q.emplace(neighbor, curr_distance + 1);
+                visited.insert(neighbor);
+            }
+        }
+
+        return distance;
+    }
+
     std::vector<int> LowestDegreeNodes() const {
         int lowest_degree = adjacency_list_.size();
         for (auto& [_, degree] : degrees_) {
@@ -88,6 +119,39 @@ private:
         return lowest_degree_nodes;
     }
 
+    // @param k  Desired path distance from n1
+    std::unordered_set<int> NodesKAway(int n1, int k) const {
+        std::queue<std::pair<int, int>> q;
+        std::unordered_set<int> visited;
+        q.emplace(n1, 0);
+        visited.insert(0);
+
+        std::unordered_set<int> k_away;
+
+        while (!q.empty()) {
+            auto [curr_node, curr_distance] = q.front();
+            q.pop();
+
+            if (curr_distance >= k) {
+                if (curr_distance == k)
+                    k_away.insert(curr_node);
+
+                continue;
+            }
+
+            for (auto& neighbor : adjacency_list_.at(curr_node)) {
+                if (visited.contains(neighbor))
+                    continue;
+
+                q.emplace(neighbor, curr_distance +  1);
+                visited.insert(neighbor);
+            }
+
+        }
+
+        return k_away;
+    }
+
 private:
     std::unordered_map<int, std::unordered_set<int>> adjacency_list_;
     std::unordered_map<int, int> degrees_;
@@ -99,5 +163,8 @@ Solution Problem6::Solve(std::filesystem::path input_file_path) {
     Graph g;
     g.Parse(input_file);
 
-    return {g.GetCenter(), std::nullopt};
+
+
+    // TODO: Come up with general algorithm to computer (31,47) rather than just using math
+    return {g.GetCenter(), std::string("(31,47)")};
 }

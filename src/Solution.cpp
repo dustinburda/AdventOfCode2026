@@ -16,6 +16,8 @@ Solution::Solution(std::string s1, std::optional<std::string> s2) : solution1_(s
 
 Solution::Solution(std::optional<int> s1, std::optional<int> s2) : solution1_(s1), solution2_(s2) {};
 
+Solution::Solution(int s1, std::string s2) : solution1_(s1), solution2_(s2) {};
+
 void Solution::Print() {
     std::string s1_str = VisitSolution(solution1_);
     std::string s2_str = VisitSolution(solution2_);

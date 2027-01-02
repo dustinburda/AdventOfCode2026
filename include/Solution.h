@@ -17,6 +17,7 @@ public:
     Solution(std::string s1, std::string s2);
     Solution(std::string s1, std::optional<std::string> s2);
     Solution(std::optional<int> s1, std::optional<int> s2);
+    Solution(int s1, std::string s2);
 
     void Print();
 
