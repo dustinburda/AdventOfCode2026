@@ -48,75 +48,60 @@ private:
     std::set<std::pair<int, int>> trees_;
 };
 
-struct Square {
-public:
-    Square() = default;
-    Square (const std::pair<int, int>& c1, const std::pair<int, int>& c2) {
-        min_ = { std::min(c1.first, c2.first), std::min(c1.second, c2.second)};
-        max_ = { std::max(c1.first, c2.first), std::max(c1.second, c2.second)};
-    }
+using Corner = std::pair<int, int>;
 
-    bool operator==(const Square &other) const {
-        return min_ == other.min_ && max_ == other.max_;
-    }
-
-    struct Hash {
-        size_t operator()(const Square& s) const noexcept {
-            auto combine = [](size_t& seed, int v) {
-                seed ^= std::hash<int>{}(v) + 0x9e3779b9 + (seed << 6) + (seed >> 2);
-            };
-            size_t seed = 0;
-            combine(seed, s.min_.first);
-            combine(seed, s.min_.second);
-            combine(seed, s.max_.first);
-            combine(seed, s.max_.second);
-            return seed;
-        }
-    };
-private:
-    std::pair<int, int> min_;
-    std::pair<int, int> max_;
+enum class TraversalMode {
+    Clockwise,
+    CounterClockwise
 };
 
-bool IsSquare(const std::pair<int, int>& min, const std::pair<int, int>& max) {
-    const auto& [r1, c1] = min;
-    const auto& [r2, c2] = max;
+bool GenerateSquare(Corner tree1, Corner tree2, const Map& map, TraversalMode traversal_mode, std::set<Corner>& square) {
+    const auto& [r1, c1] = tree1;
+    const auto& [r2, c2] = tree2;
 
-    return (r1 != r2) && (c1 != c2) && (std::abs(r2 - r1) == std::abs(c2 - c1));
+    auto dy = r2 - r1;
+    auto dx = c2 - c1;
+
+    std::vector<std::pair<int, int>> displacement_vectors {
+        {dy, dx},
+        {dx, -dy},
+        {-dy, -dx},
+        {-dx, dy}
+    };
+
+    Corner corner1 = {r1, c1};
+    Corner corner2 = {corner1.first + displacement_vectors[0].first, corner1.second + displacement_vectors[0].second};
+    Corner corner3 = {corner2.first + displacement_vectors[traversal_mode == TraversalMode::CounterClockwise ? 1 : 3].first, corner2.second + displacement_vectors[traversal_mode == TraversalMode::CounterClockwise ? 1 : 3].second};
+    Corner corner4 = {corner3.first + displacement_vectors[2].first, corner3.second + displacement_vectors[2].second};
+
+    square = {corner1, corner2, corner3, corner4};
+
+    for (auto& corner : square) {
+        if (!map.Trees().contains(corner))
+            return false;
+    }
+
+    return square.size() == 4;
 }
 
-int NumTreeSquares(const Map& map) {
-    std::unordered_set<Square, Square::Hash> squares;
+int NumTreeSquares(const Map& map, bool axis_aligned) {
+    std::set<std::set<std::pair<int, int>>> squares;
 
     for (const auto& tree1 : map.Trees()) {
         for (const auto& tree2 : map.Trees()) {
             const auto& [r1, c1] = tree1;
             const auto& [r2, c2] = tree2;
 
-            // check all 4 corners in squares
-            std::pair corner1 = {std::min(r1, r2), std::min(c1, c2)};
-            if (!map.Trees().contains(corner1))
+            if (tree1 == tree2 || (axis_aligned && r1 != r2 && c1 != c2))
                 continue;
 
-            std::pair corner2 = {std::min(r1, r2), std::max(c1, c2)};
-            if (!map.Trees().contains(corner2))
-                continue;
+            std::set<Corner> square1;
+            if (GenerateSquare(tree1, tree2, map, TraversalMode::CounterClockwise, square1))
+                squares.insert(square1);
 
-            std::pair corner3 = {std::max(r1, r2), std::min(c1, c2)};
-            if (!map.Trees().contains(corner3))
-                continue;
-
-            std::pair corner4 = {std::max(r1, r2), std::max(c1, c2)};
-            if (!map.Trees().contains(corner4))
-                continue;
-
-            if (!IsSquare(corner1, corner4))
-                continue;
-
-            // construct square
-            Square square (tree1, tree2);
-            squares.insert(square);
-
+            std::set<Corner> square2;
+            if (GenerateSquare(tree1, tree2, map, TraversalMode::Clockwise, square2))
+                squares.insert(square2);
         }
     }
 
@@ -129,6 +114,5 @@ Solution Problem3::Solve(std::filesystem::path input_file_path) {
     Map map;
     map.Parse(input_file);
 
-    return { NumTreeSquares(map), std::nullopt };
-
+    return { NumTreeSquares(map, true), NumTreeSquares(map, false) };
 }
